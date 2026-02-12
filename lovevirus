@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Proposal ðŸ’–</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 50%, #e1bee7 100%);
+            position: relative;
+        }
+
+        /* Floating Hearts (Background) */
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5em;
+            color: #e91e63;
+            opacity: 0.6;
+            animation: gentleFloat 6s infinite ease-in-out;
+        }
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            width: 100%;
+            max-width: 700px;
+            padding: 20px;
+            box-sizing: border-box;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.6s ease;
+        }
+        .active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .page-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Heading */
+        .heading {
+            font-size: 2.8em;
+            font-weight: 800;
+            color: #c2185b;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInUp 1.2s ease-out, heartbeat 3s infinite 2s;
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* Response Area */
+        .response-area {
+            height: auto;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 600;
+            color: #ad1457;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: opacity 0.5s ease;
+            z-index: 10;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: relative;
+            overflow: visible; /* Allow NO button to move outside container */
+            margin-bottom: 20px;
+        }
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        button {
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 18px 35px;
+            min-width: 180px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        /* YES Button */
+        #yes-btn {
+            background: linear-gradient(45deg, #fce4ec, #f8bbd9);
+            color: #c2185b;
+            font-size: 2em;
+            z-index: 20;
+            transform: scale(1);
+        }
+        #yes-btn:hover {
+            transform: scale(1.05);
+            animation: bounce 0.5s;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-2px); }
+        }
+
+        /* NO Button */
+        #no-btn {
+            background: linear-gradient(45deg, #f5f5f5, #e0e0e0);
+            color: #757575;
+            position: fixed; /* Fixed to viewport */
+            top: 300px;
+            left: 200px;
+            z-index: 1000; /* Above everything */
+            transition: top 0.5s ease, left 0.5s ease;
+        }
+
+        /* Envelope */
+        .envelope {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            min-height: 300px;
+            background: linear-gradient(45deg, #fff, #fafafa);
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            overflow: hidden;
+            animation: envelopeOpen 1.5s ease-out forwards;
+            margin-bottom: 20px;
+        }
+        @keyframes envelopeOpen {
+            0% { transform: scale(0.8); }
+            100% { transform: scale(1); }
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(45deg, #fce4ec, #f8bbd9);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            animation: flapOpen 1.5s ease-out forwards;
+        }
+        @keyframes flapOpen {
+            0% { transform: rotateX(0deg); }
+            100% { transform: rotateX(-180deg); }
+        }
+        .letter {
+            position: relative;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            padding: 20px;
+            box-sizing: border-box;
+            animation: letterSlide 1.5s ease-out forwards;
+            opacity: 1;
+        }
+        @keyframes letterSlide {
+            0% { transform: translateY(100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .itinerary-title {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: #c2185b;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .itinerary p {
+            margin: 12px 0;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Form */
+        .form {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            margin-top: 20px;
+            width: 100%;
+            max-width: 500px;
+            display: none;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            background: #fafafa;
+        }
+
+        /* Final Page */
+        .final-message {
+            font-size: 3em;
+            font-weight: 800;
+            color: #c2185b;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(233,30,99,0.5);
+            margin-bottom: 40px;
+            animation: glowPulse 2s infinite;
+        }
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 15px rgba(233,30,99,0.5); }
+            50% { text-shadow: 0 0 25px rgba(233,30,99,0.8); }
+        }
+        .final-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .floating {
+            position: absolute;
+            font-size: 2.5em;
+            animation: gentleFloat 4s infinite ease-in-out;
+        }
+        .small-heart {
+            position: absolute;
+            font-size: 1.2em;
+            color: #e91e63;
+            animation: smallFloat 2s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes smallFloat {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-50px); opacity: 0; }
+        }
+        .confetti {
+            position: absolute;
+            font-size: 3.5em;
+            animation: confettiFall 3s linear infinite;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .collapse {
+            animation: collapse 1.2s ease-in-out forwards;
+        }
+        @keyframes collapse {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.3); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts -->
+    <div class="floating-heart" style="top:10%; left:10%;">ðŸ’–</div>
+    <div class="floating-heart" style="top:20%; right:15%;">ðŸ’–</div>
+    <div class="floating-heart" style="bottom:30%; left:20%;">ðŸ’–</div>
+    <div class="floating-heart" style="bottom:10%; right:10%;">ðŸ’–</div>
+
+    <!-- Landing Page -->
+    <div id="landing" class="page active">
+        <div class="heading">Will you be my Valentine, Vylette? ðŸ’–</div>
+        <div class="response-area" id="landing-response">Click YES ðŸ’– or NO ðŸ˜¢</div>
+        <div class="buttons">
+            <button id="yes-btn">YES ðŸ’–</button>
+            <button id="no-btn">NO ðŸ˜¢</button>
+        </div>
+    </div>
+
+    <!-- Invitation Page -->
+    <div id="invitation" class="page">
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="letter">
+                <div class="itinerary-title">You Are Officially Invited ðŸ’–</div>
+                <div class="itinerary">
+                    <p>12:00 NN â€“ Meet up with the prettiest girl in the world ðŸŒ¸</p>
+                    <p>1:00 PM â€“ Lunch ðŸ½ï¸</p>
+                    <p>2:00 PM â€“ Cinema? Letâ€™s buy a Happy Meal for the toy ðŸŽ¬ðŸŸ</p>
+                    <p>3:30 PM â€“ Coffee or dessert break â˜•ðŸ°</p>
+                    <p>5:00 PM â€“ Surprise activity (your choice!) ðŸŽâœ¨</p>
+                </div>
+            </div>
+        </div>
+        <button id="agree-btn" style="margin-top:20px;">AGREE ðŸ’—</button>
+    </div>
+
+    <!-- Customize Form -->
+    <div id="customize" class="page">
+        <div class="form">
+            <h2 style="font-weight:800;color:#c2185b;text-align:center;">Customize Your Day ðŸ’–</h2>
+            <label>Preferred time adjustments:</label>
+            <input type="text" id="time-adjust">
+            <label>Preferred food:</label>
+            <input type="text" id="food">
+            <label>Surprise activity choice:</label>
+            <input type="text" id="activity">
+            <label>Special requests:</label>
+            <textarea id="requests"></textarea>
+            <button id="submit-btn">Submit ðŸ’Œ</button>
+        </div>
+    </div>
+
+    <!-- Final Page -->
+    <div id="final" class="page final-bg">
+        <div class="final-message">I love you ðŸ’–<br>See you ðŸ¥°</div>
+        <button id="final-okay-btn">OKAY ðŸ’—</button>
+        <!-- Floating elements -->
+        <div class="floating" style="top:15%; left:15%;">ðŸ±</div>
+        <div class="floating" style="top:25%; right:20%;">ðŸŒ¸</div>
+        <div class="floating" style="bottom:25%; left:25%;">ðŸ’–</div>
+        <div class="floating" style="bottom:15%; right:15%;">ðŸ±</div>
+        <div class="floating" style="top:50%; left:50%;">ðŸŒ¸</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let noEvasions = 0;
+            const maxEvasions = 2;
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+            const landingResponse = document.getElementById('landing-response');
+            const agreeBtn = document.getElementById('agree-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const finalOkayBtn = document.getElementById('final-okay-btn');
+
+            const responses = [
+                "Are you sure? Iâ€™ll treat you to coffee after! â˜•ðŸ’—",
+                "Are you sure? I wonâ€™t rage bait you! ðŸ˜†",
+                "Iâ€™ll give you a massage! ðŸ’†â€â™€ï¸âœ¨",
+                "Iâ€™ll buy you flowers! ðŸŒ¸",
+                "Iâ€™ll write you a poem! ðŸ“ðŸ’–",
+                "Iâ€™ll cook your favorite meal! ðŸ³",
+                "Iâ€™ll take you on a romantic walk! ðŸŒ‡",
+                "Iâ€™ll listen to all your stories! ðŸ‘‚ðŸ’ž",
+                "Iâ€™ll be your biggest supporter! ðŸ“£ðŸ’—",
+                "Iâ€™ll make you laugh every day! ðŸ˜‚ðŸ’˜",
+                "Wewi, please? ðŸ¥º",
+                "Letâ€™s go? No? ðŸ˜­",
+                "Iâ€™ll look for Ilocos empanada for you! ðŸ¥Ÿ",
+                "Iâ€™ll buy you anything! ðŸ’¸",
+                "We can go anywhere you want! âœˆï¸",
+                "Please? ðŸ’–",
+                "Iâ€™m crying ðŸ˜­",
+                "The YES button is getting bigger ðŸ‘€",
+                "Agree, please ðŸ¥¹ðŸ’—",
+                "You canâ€™t say no! ðŸ˜†",
+                "Come onâ€¦ just click YES ðŸ’•",
+                "I promise itâ€™ll be fun! ðŸŽ‰",
+                "Pretty please with a cherry on top ðŸ’",
+                "Iâ€™ll dance for you! ðŸ’ƒðŸ•º",
+                "No? Really? ðŸ¥º",
+                "Iâ€™ll write your name in the stars âœ¨",
+                "Iâ€™ll bring you coffee and cake â˜•ðŸ°",
+                "Just say YES! ðŸ˜",
+                "Your YES makes me the happiest ðŸ’—",
+                "Iâ€™ll plan a surprise just for you ðŸŽ"
+            ];
+
+            function moveNoButton() {
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                const btnW = noBtn.offsetWidth || 180;
+                const btnH = noBtn.offsetHeight || 60;
+                const margin = 20;
+                const x = Math.max(margin, Math.min(vw - btnW - margin, Math.random() * (vw - btnW - 2 * margin) + margin));
+                const y = Math.max(margin, Math.min(vh - btnH - margin, Math.random() * (vh - btnH - 2 * margin) + margin));
+                noBtn.style.left = `${x}px`;
+                noBtn.style.top = `${y}px`;
+            }
+
+            function showPage(id) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                const el = document.getElementById(id);
+                if (el) el.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            // NO button behavior: evade and playful responses
+            noBtn.addEventListener('mouseenter', () => {
+                if (noEvasions < maxEvasions) {
+                    moveNoButton();
+                    noEvasions++;
+                    yesBtn.style.transform = `scale(${1 + noEvasions * 0.08})`;
+                }
+            });
+
+            noBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (noEvasions < maxEvasions) {
+                    moveNoButton();
+                    noEvasions++;
+                    yesBtn.style.transform = `scale(${1 + noEvasions * 0.08})`;
+                }
+
+                landingResponse.style.opacity = 0;
+                setTimeout(() => {
+                    landingResponse.textContent = responses[Math.floor(Math.random() * responses.length)];
+                    landingResponse.style.opacity = 1;
+                }, 200);
+
+                // Floating small hearts
+                for (let i = 0; i < 3; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'small-heart';
+                    heart.textContent = 'ðŸ’•';
+                    heart.style.left = `${Math.random() * 80 + 10}%`;
+                    heart.style.top = `${Math.random() * 60 + 20}%`;
+                    heart.style.animationDelay = `${i * 0.12}s`;
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 2200);
+                }
+            });
+
+            // YES button: go to invitation
+            yesBtn.addEventListener('click', () => {
+                landingResponse.textContent = 'You said YES! ðŸ’–';
+                yesBtn.disabled = true;
+                showPage('invitation');
+            });
+
+            // AGREE button on invitation -> show customize form
+            if (agreeBtn) {
+                agreeBtn.addEventListener('click', () => {
+                    showPage('customize');
+                    const formEl = document.querySelector('.form');
+                    if (formEl) formEl.style.display = 'block';
+                });
+            }
+
+            // Submit customization -> final page
+            if (submitBtn) {
+                submitBtn.addEventListener('click', () => {
+                    const time = document.getElementById('time-adjust')?.value || '';
+                    const food = document.getElementById('food')?.value || '';
+                    const activity = document.getElementById('activity')?.value || '';
+                    const requests = document.getElementById('requests')?.value || '';
+
+                    const finalMsg = document.querySelector('.final-message');
+                    if (finalMsg) {
+                        finalMsg.innerHTML = `I love you ðŸ’–<br>See you ðŸ¥°`;
+                    }
+
+                    // small celebration
+                    for (let i = 0; i < 12; i++) {
+                        const conf = document.createElement('div');
+                        conf.className = 'confetti';
+                        conf.textContent = ['âœ¨', 'ðŸ’–', 'ðŸŒ¸', 'ðŸ±'][i % 4];
+                        conf.style.left = `${Math.random() * 90 + 5}%`;
+                        conf.style.top = `-${Math.random() * 20 + 5}vh`;
+                        conf.style.animationDelay = `${Math.random() * 0.8}s`;
+                        document.body.appendChild(conf);
+                        setTimeout(() => conf.remove(), 3500);
+                    }
+
+                    showPage('final');
+                });
+            }
+
+            if (finalOkayBtn) {
+                finalOkayBtn.addEventListener('click', () => {
+                    alert('See you soon! ðŸ’–');
+                });
+            }
+
+            // initialize no button position
+            moveNoButton();
+            window.addEventListener('resize', () => {
+                moveNoButton();
+            });
+        });
+    </script>
